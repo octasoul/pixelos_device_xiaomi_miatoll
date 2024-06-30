@@ -57,6 +57,8 @@ PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml
 
 # Camera
+TARGET_BUILD_DEVICE_AS_WEBCAM := true
+
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider-service.lineage \
     libcamera_dirty_shim
@@ -199,6 +201,7 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     CarrierConfigResCommon \
     FrameworksMiatoll \
+    SM6250DeviceAsWebcam \
     SettingsResMiatoll \
     SystemUIMiatoll \
     TelephonyResCommon \
