@@ -202,6 +202,7 @@ PRODUCT_PACKAGES += \
     CarrierConfigResCommon \
     FrameworksMiatoll \
     SM6250DeviceAsWebcam \
+    SM6250Launcher \
     SettingsResMiatoll \
     SystemUIMiatoll \
     TelephonyResCommon \
