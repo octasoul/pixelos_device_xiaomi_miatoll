@@ -5,7 +5,9 @@
 
 #include "CameraProviderExtension.h"
 
+#include <cstdint>
 #include <fstream>
+#include <string>
 
 #define TORCH_BRIGHTNESS "brightness"
 #define TORCH_MAX_BRIGHTNESS "max_brightness"
