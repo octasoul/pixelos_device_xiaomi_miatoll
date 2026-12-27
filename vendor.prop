@@ -200,6 +200,10 @@ vendor.video.disable.ubwc=1
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
+vendor.powerhal.disp.idle_wait=80
+vendor.powerhal.interaction.min=1400
+vendor.powerhal.interaction.max=5650
+vendor.powerhal.interaction.offset=650
 
 # Radio
 persist.radio.multisim.config=dsds

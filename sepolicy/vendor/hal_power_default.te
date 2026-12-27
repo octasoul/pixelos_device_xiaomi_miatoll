@@ -1,3 +1,7 @@
 # Allow writing to files in /sys/touchpanel
 allow hal_power_default sysfs_touchpanel:dir search;
 allow hal_power_default sysfs_touchpanel:file rw_file_perms;
+
+# Allow writing to /sys/module/cpu_boost parameters
+allow hal_power_default vendor_sysfs_cpu_boost:dir search;
+allow hal_power_default vendor_sysfs_cpu_boost:file rw_file_perms;
