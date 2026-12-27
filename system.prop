@@ -4,8 +4,19 @@ audio.offload.min.duration.secs=30
 # CNE
 persist.vendor.cne.feature=1
 
-# Display
+# Display & SurfaceFlinger
 debug.sf.enable_hwc_vds=1
+debug.sf.use_phase_offsets_as_durations=1
+debug.sf.late.sf.duration=10500000
+debug.sf.late.app.duration=16600000
+debug.sf.early.sf.duration=16600000
+debug.sf.early.app.duration=16600000
+debug.sf.earlyGl.sf.duration=16600000
+debug.sf.earlyGl.app.duration=16600000
+debug.sf.layer_caching_active_layer_timeout_ms=1000
+debug.sf.enable_gl_backpressure=1
+debug.sf.auto_latch_unsignaled=1
+debug.graphics.game_default_frame_rate.disabled=true
 
 # DPM
 persist.vendor.dpm.feature=11
