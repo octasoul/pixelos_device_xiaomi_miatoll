@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include <cstring>
+#include <string>
 #include <vector>
 
 #include <android-base/properties.h>
