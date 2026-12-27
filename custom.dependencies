@@ -1,0 +1,19 @@
+[
+  {
+    "remote": "gitlab",
+    "repository": "pixelos-aosp/android_hardware_dolby",
+    "target_path": "hardware/dolby"
+  },
+  {
+    "repository": "PixelOS-AOSP/android_hardware_xiaomi",
+    "target_path": "hardware/xiaomi"
+  },
+  {
+    "repository": "octasoul/pixelos_kernel_xiaomi_sm6250",
+    "target_path": "kernel/xiaomi/sm6250"
+  },
+  {
+    "repository": "octasoul/pixelos_vendor_xiaomi_miatoll",
+    "target_path": "vendor/xiaomi/miatoll"
+  }
+]
