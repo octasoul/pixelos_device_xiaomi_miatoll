@@ -15,5 +15,10 @@
   {
     "repository": "octasoul/pixelos_vendor_xiaomi_miatoll",
     "target_path": "vendor/xiaomi/miatoll"
+  },
+  {
+    "repository": "octasoul/vendor_xiaomi_miuicamera-miatoll",
+    "target_path": "vendor/xiaomi/miuicamera-miatoll",
+    "branch": "seventeen-qpr2"
   }
 ]
