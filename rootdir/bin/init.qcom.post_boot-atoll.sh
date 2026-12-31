@@ -35,15 +35,15 @@ function configure_zram_parameters() {
 	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
 	MemTotal=${MemTotalStr:16:8}
 
-	# Zram disk - 75% for < 2GB devices.
-	# For >2GB devices, size = 50% of RAM size. Limit the size to 4GB.
-
+	# Zram disk - 75% for <= 2GB, 3GB for 4GB, 4GB for >= 6GB devices.
 	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
 	diskSizeUnit=M
 	if [ $RamSizeGB -le 2 ]; then
 		let zRamSizeMB="( $RamSizeGB * 1024 ) * 3 / 4"
+	elif [ $RamSizeGB -le 4 ]; then
+		let zRamSizeMB=3072
 	else
-		let zRamSizeMB="( $RamSizeGB * 1024 ) / 2"
+		let zRamSizeMB=4096
 	fi
 
 	# use MB avoid 32 bit overflow
@@ -54,7 +54,7 @@ function configure_zram_parameters() {
 	echo lz4 > /sys/block/zram0/comp_algorithm
 
 	if [ -f /sys/block/zram0/disksize ]; then
-		if [ -f /sys/block/zram0/use_dedup ]; then
+		if [ -w /sys/block/zram0/use_dedup ]; then
 			echo 1 > /sys/block/zram0/use_dedup
 		fi
 		echo "$zRamSizeMB""$diskSizeUnit" > /sys/block/zram0/disksize
@@ -74,16 +74,32 @@ function configure_zram_parameters() {
 }
 
 function configure_memory_parameters() {
-	# Set Memory parameters.
+	MemTotalStr=`cat /proc/meminfo | grep MemTotal`
+	MemTotal=${MemTotalStr:16:8}
+	let RamSizeGB="( $MemTotal / 1048576 ) + 1"
+
+	# Tune swappiness, watermark_scale_factor, and vfs_cache_pressure by RAM tier.
+	if [ $RamSizeGB -le 4 ]; then
+		vm_swappiness=140
+		vm_wsf=45
+		vm_vfs_cache_pressure=80
+	elif [ $RamSizeGB -le 6 ]; then
+		vm_swappiness=120
+		vm_wsf=30
+		vm_vfs_cache_pressure=60
+	else
+		vm_swappiness=100
+		vm_wsf=20
+		vm_vfs_cache_pressure=60
+	fi
 
 	# Set allocstall_threshold to 0 for all targets.
-	# Set swappiness to 100 for all targets
 	echo 0 > /sys/module/vmpressure/parameters/allocstall_threshold
-	echo 100 > /proc/sys/vm/swappiness
+	echo "$vm_swappiness" > /proc/sys/vm/swappiness 2>/dev/null || echo 100 > /proc/sys/vm/swappiness
 
-	# Disable wsf for all targets beacause we are using efk.
-	# wsf Range : 1..1000 So set to bare minimum value 1.
-	echo 1 > /proc/sys/vm/watermark_scale_factor
+	# Keep sufficient kswapd free watermark headroom since extra_free_kbytes is unset.
+	echo "$vm_wsf" > /proc/sys/vm/watermark_scale_factor
+	echo "$vm_vfs_cache_pressure" > /proc/sys/vm/vfs_cache_pressure
 
 	# Enable ZRAM
 	echo 0 > /proc/sys/vm/page-cluster
