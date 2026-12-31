@@ -181,9 +181,10 @@ on charger
 on property:sys.boot_completed=1
     start qcom-post-boot-atoll
 
-    # Back to default VM settings
-    write /proc/sys/vm/dirty_expire_centisecs 3000
-    write /proc/sys/vm/dirty_background_ratio 10
+    # Tune VM dirty writeback settings
+    write /proc/sys/vm/dirty_expire_centisecs 2000
+    write /proc/sys/vm/dirty_background_ratio 5
+    write /proc/sys/vm/dirty_ratio 15
 
     # Setup runtime blkio
     # value for group_idle is us
